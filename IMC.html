@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de IMC</title>
+    <style>
+        body{
+            
+        }
+        label1{
+
+        }
+        div{
+            margin: 10px; 
+        }
+        #resultado{
+            color: blue;
+        }
+    </style>
+</head>
+<body>
+    <!-- IMC = peso / (altura * altura)  -->
+    <div>
+        <label for="peso">Peso </label>
+        <input type="number" id = "peso" placeholder="quilos">
+    </div>
+
+    <div>
+        <label for="altura">Altura (cm) </label>
+        <input type="number" id="altura" placeholder="centimetros">
+    </div>
+
+    <div>
+        <button> Calcular </button>
+    </div>
+
+    <div>
+        <p id="resultado"></p>
+    </div>
+
+    <script>
+        let peso = document.querySelector('#peso');
+        let altura = document.querySelector('#altura');
+        let botao = document.querySelector('button');let resultado = document.getElementById('resultado');
+        
+    
+        let Calcular = ()=> {
+            let imc = peso.value/(altura.value/100*altura.value/100);
+            resultado.innerHTML = imc;
+            if (imc>43){
+                resultado.innerHTML += " | Obesidade Morbida";
+            }
+            else if (imc>=30){
+                resultado.innerHTML += " | Obesidade Moderada";
+            }
+            else if (imc>=25){
+                resultado.innerHTML += " | Obesidade Leve";
+            }
+            else if (imc>=20){
+                resultado.innerHTML += " | Normal";
+            }
+            else{
+                resultado.innerHTML += " | Abaixo do Normal";
+            }
+        }
+
+        botao.addEventListener("click", Calcular)
+    </script>
+
+
+</body>
+</html>

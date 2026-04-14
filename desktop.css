@@ -1,0 +1,28 @@
+.container{
+    max-width: 1000px;
+    margin: auto;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+header, footer{
+    flex-basis: 100%;
+}
+
+aside{
+    flex-basis: 30%;
+    order: 1;
+}
+
+main{
+    flex-basis: 70%;
+    order: 2;
+}
+
+footer{
+    order: 3;
+}
+
+nav{
+    position: static;
+}
